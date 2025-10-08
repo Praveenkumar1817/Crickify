@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Cricket E-Commerce</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            min-height: 100vh;
+        }
+        nav {
+            width: 220px;
+            background: #222;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background: #444;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+        .contact-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        button {
+            margin: 10px 5px;
+            padding: 8px 15px;
+            border: none;
+            background: #222;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav>
+        <h2>Cricket</h2>
+        <a href="index.html">Home</a>
+        <a href="cricketers.html">Cricketers</a>
+        <a href="merchandise.jsp">Merchandise</a>
+        <a href="login.jsp">Login</a>
+        <a href="register.jsp">Register</a>
+        <a href="cart.jsp">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h1>Contact Us</h1>
+        <p>Get in touch with our Cricket Store.</p>
+
+        <!-- Buttons to choose data source -->
+        <button onclick="loadContact('xml')">Load from XML</button>
+        <button onclick="loadContact('jsp')">Load from JSP</button>
+
+        <!-- Contact info box -->
+        <div id="contact-container" class="contact-box">
+            <p>Click a button above to load contact info...</p>
+        </div>
+    </div>
+
+    <!-- Ajax Script -->
+    <script>
+        function loadContact(sourceType) {
+            let xhr = new XMLHttpRequest();
+
+            if (sourceType === "xml") {
+                xhr.open("GET", "contact.xml", true);
+                xhr.overrideMimeType("application/xml; charset=UTF-8");  // Force UTF-8
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        let xmlDoc = xhr.responseXML;
+                        let name = xmlDoc.getElementsByTagName("name")[0].textContent;
+                        let phone = xmlDoc.getElementsByTagName("phone")[0].textContent;
+                        let email = xmlDoc.getElementsByTagName("email")[0].textContent;
+                        document.getElementById("contact-container").innerHTML =
+                            `<h3>${name}</h3><p>${phone}</p><p>${email}</p>`;
+                    }
+                };
+                xhr.send();
+            }
+			 else if (sourceType === "jsp") {
+                xhr.open("GET", "contact.jsp", true);
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        document.getElementById("contact-container").innerHTML = xhr.responseText;
+                    }
+                };
+                xhr.send();
+            }
+        }
+    </script>
+
+</body>
+</html>

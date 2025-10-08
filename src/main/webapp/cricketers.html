@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cricketers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      width: 100%;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .slider {
+      position: relative;
+      width: 500px;
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .slider img {
+      width: 250px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      font-weight: bold;
+      background: #333;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .arrow:hover {
+      background: #555;
+    }
+
+    .left {
+      left: -60px;
+    }
+
+    .right {
+      right: -60px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cricketers</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="merchandise.jsp">Merchandise</a>
+      <a href="cart.jsp">Cart</a>
+    </nav>
+  </header>
+
+  <div class="slider">
+    <button class="arrow left" onclick="prevCricketer()">&#8592;</button>
+    <div id="cricketer-info">
+      <h2>Virat Kohli</h2>
+      <img src="images/kohli.jpg" alt="Virat Kohli">
+      <p>Known as the Run Machine, Kohli is one of the best batsmen in the world.</p>
+    </div>
+    <button class="arrow right" onclick="nextCricketer()">&#8594;</button>
+  </div>
+
+  <script>
+    const cricketers = [
+      {
+        name: "Virat Kohli",
+        img: "images/kohli.jpg",
+        desc: "Known as the Run Machine, Kohli is one of the best batsmen in the world."
+      },
+      {
+        name: "MS Dhoni",
+        img: "images/dhoni.jpg",
+        desc: "The legendary captain cool, leading India to multiple trophies."
+      },
+      {
+        name: "AB de Villiers",
+        img: "images/abd.jpg",
+        desc: "Mr. 360, the South African legend admired worldwide."
+      },
+      {
+        name: "Jasprit Bumrah",
+        img: "images/bumrah.jpg",
+        desc: "The deadly yorker specialist, leading India’s bowling attack."
+      }
+    ];
+
+    let index = 0;
+
+    function showCricketer(i) {
+      const info = document.getElementById("cricketer-info");
+      info.innerHTML = `
+        <h2>${cricketers[i].name}</h2>
+        <img src="${cricketers[i].img}" alt="${cricketers[i].name}">
+        <p>${cricketers[i].desc}</p>
+      `;
+    }
+
+    function prevCricketer() {
+      index = (index - 1 + cricketers.length) % cricketers.length;
+      showCricketer(index);
+    }
+
+    function nextCricketer() {
+      index = (index + 1) % cricketers.length;
+      showCricketer(index);
+    }
+  </script>
+</body>
+</html>
